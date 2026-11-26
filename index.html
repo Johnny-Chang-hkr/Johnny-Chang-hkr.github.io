@@ -200,8 +200,18 @@
       box-shadow:0 5px 16px rgba(27,45,59,.06);
     }
     .btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(27,45,59,.1)}
+    .btn:disabled{cursor:wait;opacity:.65}
     .controls .btn:first-child{width:42px;height:42px;padding:.5rem}
     .hero{grid-template-columns:minmax(0,1.5fr) minmax(240px,.7fr);gap:1.2rem;margin-bottom:1.2rem}
+    .eyebrow{
+      margin:0 0 .9rem;
+      color:#557b42;
+      font-size:.75rem;
+      font-weight:750;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+    [data-theme='dark'] .eyebrow{color:var(--highlight)}
     .card-hero,.glass-card{
       background:var(--glass);
       border:1px solid var(--glass-border);
@@ -250,9 +260,37 @@
       border-radius:14px;
       background:var(--glass-2);
     }
-    #work .glass-card{padding:clamp(1.2rem,4vw,2rem)}
-    #work .list-item strong{display:block;margin-bottom:.2rem}
+    .section-heading{margin:0 0 .4rem;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.04em}
+    .section-intro{margin:0 0 1.25rem;color:var(--muted);line-height:1.7}
+    #about .glass-card{min-height:190px}
+    #about .glass-card p{margin-bottom:0}
+    .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .project-card{
+      display:flex;
+      min-height:210px;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:.8rem;
+      padding:1.35rem;
+      border:1px solid var(--glass-border);
+      border-radius:var(--radius);
+      background:var(--glass-2);
+      transition:transform .2s,background .2s;
+    }
+    .project-card:hover{transform:translateY(-4px);background:var(--glass)}
+    .project-type{
+      color:var(--muted);
+      font-size:.75rem;
+      font-weight:700;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+    }
+    .project-card h3{margin:0;font-size:1.2rem;letter-spacing:-.03em}
+    .project-card p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.65}
+    .project-link{margin-top:auto;color:var(--accent);font-size:.9rem;font-weight:700;text-decoration:none}
+    .project-link:hover{text-decoration:underline;text-underline-offset:3px}
     #contact .glass-card{max-width:760px;margin:auto;padding:clamp(1.2rem,4vw,2rem)}
+    #contact .section-heading{margin-bottom:1rem}
     #contact form{display:grid;grid-template-columns:1fr 1fr}
     #contact textarea,#contact form>div{grid-column:1/-1}
     #contact input,#contact textarea{
@@ -279,6 +317,7 @@
       .hero{grid-template-columns:1fr}
       .profile{flex-direction:row}
       .grid{grid-template-columns:1fr 1fr}
+      .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
     @media(max-width:560px){
       header{gap:.75rem}
@@ -286,6 +325,7 @@
       .nav-links a{padding:.45rem .35rem;font-size:.82rem}
       .controls{margin-left:auto}
       .grid{grid-template-columns:1fr}
+      .project-grid{grid-template-columns:1fr}
       #contact form{grid-template-columns:1fr}
       #contact textarea,#contact form>div{grid-column:auto}
       .list-item{gap:.6rem}
@@ -305,128 +345,111 @@
 
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#work">Work</a>
+        <a href="#work">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div class="controls">
         <button class="btn" id="themeToggle" aria-pressed="false" title="Toggle theme">🌗</button>
-        <button class="btn" id="resumeBtn">Resume</button>
+        <a class="btn" href="https://github.com/Johnny-Chang-hkr" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </header>
 
     <main>
       <section class="hero">
         <div class="card-hero">
-          <h1>Software Developer</h1>
-          <p class="intro">I’m Johnny Chang. I build modern, accessible web experiences with thoughtful details, responsive interfaces and clean code.</p>
+          <p class="eyebrow">A little corner of the internet by Johnny Chang</p>
+          <h1>I build playful, useful things for the web.</h1>
+          <p class="intro">From geography games and browser tools to full-stack experiments, I like turning ideas into things you can click, explore, and use.</p>
 
-          <p style="margin-top:1rem"><a class="btn" href="#contact">Hire me</a> <span style="margin-left:1rem" class="chip">Open to work</span></p>
+          <p style="display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.4rem">
+            <a class="btn" href="#work">Explore projects <span aria-hidden="true">↓</span></a>
+            <a class="btn" href="#contact">Say hello</a>
+          </p>
         </div>
 
         <aside class="card-hero profile">
           <div class="avatar">JC</div>
           <div>
             <div style="font-weight:700">Johnny Chang</div>
-            <small>Software Developer</small>
+            <small>Games · tools · web apps</small>
             <div style="margin-top:.6rem"><button class="btn" id="copyEmail">Copy Email</button></div>
           </div>
         </aside>
       </section>
 
-      <section id="about" class="grid">
-        <div class="glass-card" id="skills">
-          <h3>About me</h3>
-          <p class="muted">I’m a web developer focused on building thoughtful, accessible interfaces using modern HTML, CSS and JavaScript. I enjoy tiny animations, performance and clear UX.</p>
+      <section id="about" class="grid" aria-label="About Johnny">
+        <div class="glass-card">
+          <h3>Curious by default</h3>
+          <p class="muted">I enjoy making interactive experiences, whether that means a quick game, a focused little tool, or a more involved web app.</p>
         </div>
 
         <div class="glass-card">
-          <h3>Skills</h3>
-          <div class="skills">
-            <div style="display:flex;justify-content:space-between"><small>HTML / CSS</small><small>90%</small></div>
-            <div class="bar" aria-hidden><i data-width="90"></i></div>
-
-            <div style="display:flex;justify-content:space-between;margin-top:.5rem"><small>JavaScript</small><small>85%</small></div>
-            <div class="bar" aria-hidden><i data-width="85"></i></div>
-
-            <div style="display:flex;justify-content:space-between;margin-top:.5rem"><small>React / Tools</small><small>75%</small></div>
-            <div class="bar" aria-hidden><i data-width="75"></i></div>
-          </div>
+          <h3>Front to back</h3>
+          <p class="muted">My projects span HTML, CSS and JavaScript interfaces as well as MERN-stack apps.</p>
         </div>
 
         <div class="glass-card">
-          <h3>Experience</h3>
-          <div class="list">
-            <div class="list-item"><div>UI Developer — Hobby</div><div class="muted">2025-Now</div></div>
-            <div class="list-item"><div>Software Developer — Beta</div><div class="muted">2025</div></div>
-          </div>
+          <h3>Built to explore</h3>
+          <p class="muted">The best way to get a feel for what I do is to try a project. Pick a game, test a tool, and have a look around.</p>
         </div>
       </section>
 
-      <section id="work" style="margin-top:1rem">
-        <div class="glass-card">
-          <h3>Selected projects</h3>
-          <div style="display:flex;flex-direction:column;gap:.6rem;margin-top:.6rem">
-            <article class="list-item" tabindex="0">
-              <div>
-                <strong>Interactive Todo</strong>
-                <div style="color:var(--muted);font-size:.9rem">A modern todo app with animations & accessibility</div>
-              </div>
-              <a class="btn" href="todo.html">Open ↗</a>
-            </article>
+      <section id="work" style="margin-top:1rem" aria-labelledby="workHeading">
+        <h2 class="section-heading" id="workHeading">A few things I’ve made</h2>
+        <p class="section-intro">Games to play, tools to try, and web apps built while exploring the stack.</p>
+        <div class="project-grid">
+          <article class="project-card">
+            <span class="project-type">Geography game</span>
+            <h3>Geo Wiz</h3>
+            <p>An interactive geography game that makes learning feel like play.</p>
+            <a class="project-link" href="https://johnny-chang-hkr.github.io/GeoWiz.github.io/">Play Geo Wiz <span aria-hidden="true">↗</span></a>
+          </article>
 
-            <article class="list-item" tabindex="0">
-              <div>
-                <strong>Geo Wiz</strong>
-                <div style="color:var(--muted);font-size:.9rem">An interactive geography game</div>
-              </div>
-              <a class="btn" href="https://johnny-chang-hkr.github.io/GeoWiz.github.io/">Open ↗</a>
-            </article>
-            
-            <article class="list-item" tabindex="0">
-              <div>
-                <strong>Space Shooter</strong>
-                <div style="color:var(--muted);font-size:.9rem">Destroying space threats</div>
-              </div>
-              <a class="btn" href="shooter.html">Open ↗</a>
-            </article>
+          <article class="project-card">
+            <span class="project-type">Arcade game</span>
+            <h3>Space Shooter</h3>
+            <p>Take the controls and defend your corner of the galaxy.</p>
+            <a class="project-link" href="shooter.html">Play Space Shooter <span aria-hidden="true">↗</span></a>
+          </article>
 
-            <article class="list-item" tabindex="0">
-              <div>
-                <strong>Thinkboard MERN</strong>
-                <div style="color:var(--muted);font-size:.9rem">Basic thinkboard application (need time for render to load) </div>
-              </div>
-              <a class="btn" href="https://mern-thinkboard-zopz.onrender.com">Open ↗</a>
-            </article>
+          <article class="project-card">
+            <span class="project-type">Browser tool</span>
+            <h3>Interactive Todo</h3>
+            <p>A tidy task list with priorities, filters, and progress at a glance.</p>
+            <a class="project-link" href="todo.html">Open the todo app <span aria-hidden="true">↗</span></a>
+          </article>
 
-             <article class="list-item" tabindex="0">
-              <div>
-                <strong>Reviews of Movies</strong>
-                <div style="color:var(--muted);font-size:.9rem">Simple web application to share reviews</div>
-              </div>
-              <a class="btn" href="https://moviereviews-9h5m.onrender.com">Open ↗</a>
-            </article>
+          <article class="project-card">
+            <span class="project-type">MERN app</span>
+            <h3>Thinkboard</h3>
+            <p>A simple space for collecting and organizing thoughts.</p>
+            <a class="project-link" href="https://mern-thinkboard-zopz.onrender.com">Open Thinkboard <span aria-hidden="true">↗</span></a>
+          </article>
 
-            <article class="list-item" tabindex="0">
-              <div>
-                <strong>Notes with login</strong>
-                <div style="color:var(--muted);font-size:.9rem">Simple web application to store notes (MERN Fullstack)</div>
-              </div>
-              <a class="btn" href="https://notes-login-o6tv.onrender.com">Open ↗</a>
-            </article>
-            
-          </div>
+          <article class="project-card">
+            <span class="project-type">Web app</span>
+            <h3>Movie Reviews</h3>
+            <p>A place to share and browse movie reviews.</p>
+            <a class="project-link" href="https://moviereviews-9h5m.onrender.com">Open Movie Reviews <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="project-card">
+            <span class="project-type">MERN app</span>
+            <h3>Notes with Login</h3>
+            <p>A full-stack notes app with sign-in.</p>
+            <a class="project-link" href="https://notes-login-o6tv.onrender.com">Open Notes <span aria-hidden="true">↗</span></a>
+          </article>
         </div>
       </section>
 
-      <section id="contact" style="margin-top:1rem">
+      <section id="contact" style="margin-top:2rem" aria-labelledby="contactHeading">
         <div class="glass-card">
-          <h3>Contact</h3>
+          <h2 class="section-heading" id="contactHeading">Have an idea or a question?</h2>
           <form id="contactForm" action="https://formspree.io/f/mwprrbwa" method="POST">
-            <input id="name" name="name" placeholder="Your name" required />
-            <input id="email" type="email" name="email" placeholder="Your email" required />
-            <textarea id="msg" name="message" placeholder="Message" required></textarea>
+            <input id="name" name="name" aria-label="Your name" placeholder="Your name" required />
+            <input id="email" type="email" name="email" aria-label="Your email" placeholder="Your email" required />
+            <textarea id="msg" name="message" aria-label="Your message" placeholder="Your message" required></textarea>
             <div style="display:flex;gap:.5rem;align-items:center">
             <button class="btn" type="submit">Send message</button>
             <small id="formMsg" style="color:var(--muted)"></small>
@@ -437,40 +460,25 @@
 
       <footer>
         <small>Designed and built by Johnny Chang</small>
-        <h5>Software Developer · 2026</h5>
+        <h5>Thanks for stopping by.</h5>
       </footer>
 
     </main>
   </div>
 
-  <!-- Resume modal -->
-  <div class="modal" id="modal">
-    <div class="modal-card">
-      <h3>Resume — Johnny Chang</h3>
-      <p>Brief resume content or link to PDF can go here.</p>
-      <div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem">
-        <button class="btn" id="closeModal">Close</button>
-      </div>
-    </div>
-  </div>
-
   <div class="toast" id="toast">Message sent ✓</div>
 
   <script>
-    // Simple interactions: theme toggle, typing, skill bars, contact form, resume modal
-    const root = document.documentElement;
+    // Theme, contact form, and copy-email interactions
     const themeToggle = document.getElementById('themeToggle');
-    const bars = document.querySelectorAll('.skills .bar > i');
     const contactForm = document.getElementById('contactForm');
     const toast = document.getElementById('toast');
-    const resumeBtn = document.getElementById('resumeBtn');
-    const modal = document.getElementById('modal');
-    const closeModal = document.getElementById('closeModal');
     const copyEmail = document.getElementById('copyEmail');
 
     // Load theme from localStorage
     const savedTheme = localStorage.getItem('theme');
     if(savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    themeToggle.setAttribute('aria-pressed', savedTheme === 'dark');
 
     themeToggle.addEventListener('click', ()=>{
       const cur = document.documentElement.getAttribute('data-theme');
@@ -480,41 +488,32 @@
       themeToggle.setAttribute('aria-pressed', next === 'dark');
     });
 
-    // animate skills after load
-    window.addEventListener('load', ()=>{
-      bars.forEach(b => {
-        const w = b.dataset.width;
-        requestAnimationFrame(()=>{b.style.width = w + '%';});
-      });
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const submitButton = contactForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!response.ok) throw new Error('The message could not be sent.');
+        showToast('Message sent ✓');
+        contactForm.reset();
+      } catch (error) {
+        console.error('Could not send contact message.', error);
+        showToast('Could not send. Please try again.');
+      } finally {
+        submitButton.disabled = false;
+      }
     });
-
-    // contact form (fake send)
-contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    fetch(contactForm.action, {
-        method: 'POST',
-        body: new FormData(contactForm),
-        headers: { 'Accept': 'application/json' }
-    }).then(response => {
-        if(response.ok){
-            showToast('Message sent ✓');
-            contactForm.reset();
-        } else {
-            showToast('Failed to send, try again.');
-        }
-    }).catch(() => showToast('Failed to send, try again.'));
-});
 
     function showToast(text){
       toast.textContent = text;
       toast.classList.add('show');
       setTimeout(()=>toast.classList.remove('show'),2500);
     }
-
-    // modal
-    resumeBtn.addEventListener('click', ()=>{modal.classList.add('open')});
-    closeModal.addEventListener('click', ()=>{modal.classList.remove('open')});
-    modal.addEventListener('click', (e)=>{if(e.target===modal) modal.classList.remove('open')});
 
     // copy email
     copyEmail.addEventListener('click', async ()=>{
